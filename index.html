@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Hellooooooo</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #ff8fa3, #ffc2d1);
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 340px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        h1 {
+            color: #e63946;
+        }
+
+        p {
+            font-size: 18px;
+            color: #444;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 12px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .yes {
+            background: #e63946;
+            color: white;
+        }
+
+        .yes:hover {
+            transform: scale(1, 1);
+        }
+
+        .no {
+            background: #ddd;
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 22px;
+            animation: fall linear forwards;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>Happy Valentine's day 💗 </h1>
+
+        <p>I've been meaning to tell you something...</p>
+        <p><b>I really like you.</b></p>
+        <p>Would you be my Valentine?</p>
+
+        <button class="Yes" onclick="accept()">Yes</button>
+        <button class="No" onclick="runAway(this)">No </button>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        function accept() {
+            document.getElementById("message").innerHTML =
+                "YOU JUST MADE MY DAY I LOVE YOUUUUUUUUU 💗"
+
+            for (let i = 0; i < 40; i++)makeHeart();
+        }
+
+        function runAway(btn) {
+            btn.style.position = "absolute";
+            btn.style.top = Math.random() * 80 + "%";
+            btn.style.left = Math.random() * 80 + "%";
+
+        }
+
+        function makeHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = '💝';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+    </script>
+
+</body>
+
+</html>
